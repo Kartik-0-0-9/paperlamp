@@ -84,7 +84,7 @@ Copy any of these into a file called `settings.json` in this folder:
 
 ## Credits
 
-Built with the help of Claude. The scenes of the HalluPrism sample were written by Claude, by hand, and not by Gemini.
+Built with the help of Claude.
 
 The sample explains [HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide](https://arxiv.org/abs/2608.29193) by Aman Prakash, Sourish Dasgupta and Tanmoy Chakraborty, which is under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) licence. The videos are an adaptation, and the authors haven't reviewed or endorsed them.
 
