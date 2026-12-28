@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:03.150 --> 00:00:10.626
+Suppose all you know about an answer is its confidence. Could a clever enough rule work out which kind of failure it is?
+
+00:00:11.610 --> 00:00:17.300
+C is the confidence. F is the true kind of failure, with None for a correct answer.
+
+00:00:17.384 --> 00:00:25.481
+A rule h may be as clever as you like, but it only sees C. So it must give the same label to every answer with the same confidence.
+
+00:00:25.565 --> 00:00:30.518
+And B is some range of confidence values that comes up with positive probability.
+
+00:00:31.502 --> 00:00:37.257
+Here is the claim. A rule with no errors exists exactly when F is a function of C.
+
+00:00:37.341 --> 00:00:45.047
+In other words, knowing the confidence would already have to settle the kind of failure. Measurable is the careful word for that.
+
+00:00:46.030 --> 00:00:56.148
+Say that among wrong answers with confidence 0.9, half are object errors, three in ten are relation errors, and two in ten are attribute errors.
+
+00:00:56.232 --> 00:01:04.816
+The best the rule can do is always say object. It's right half the time and wrong half the time: one minus the tallest bar.
+
+00:01:05.800 --> 00:01:15.015
+Fix a confidence value c. The rule gives one label there, so its error is one minus the chance that this label is right. That line is mine.
+
+00:01:15.015 --> 00:01:17.672
+The paper starts from the next one.
+
+00:01:17.756 --> 00:01:24.479
+No label can beat the most likely one, so the error is at least one minus the largest probability.
+
+00:01:24.563 --> 00:01:30.525
+Now assume that on B this lower bound is positive on average. That's equation 11.
+
+00:01:30.609 --> 00:01:35.968
+Averaging over B gives the result: whatever the rule is, it makes errors there.
+
+00:01:36.952 --> 00:01:44.851
+So confidence can still rank answers. It just can't name the failure, unless each value goes with only one kind.
+
+00:01:44.935 --> 00:01:53.427
+And notice what's missing. The proposition says nothing about V, L and A being enough. That part rests on the experiments.
