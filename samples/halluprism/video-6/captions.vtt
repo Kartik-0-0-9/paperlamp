@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:03.150 --> 00:00:12.667
+Any automatic correction does two things. It fixes some wrong answers, and it breaks some right ones. When does accuracy go up overall?
+
+00:00:13.651 --> 00:00:18.891
+Let a be the accuracy before. Fix is the share of wrong answers that become right.
+
+00:00:18.975 --> 00:00:26.607
+Break is the share of right answers that become wrong. Notice that the two shares are taken from different groups. That will matter.
+
+00:00:27.591 --> 00:00:34.818
+After the correction, the right answers are the ones that were right and survived, plus the ones that were wrong and got fixed.
+
+00:00:34.902 --> 00:00:38.833
+Multiply out the bracket. The paper skips this line.
+
+00:00:38.917 --> 00:00:47.936
+And reorder. Accuracy is where you started, plus one minus a times Fix, minus a times Break. That's Proposition 5.
+
+00:00:48.920 --> 00:00:59.040
+Let's test it with Qwen on the VSR dataset, where the starting accuracy is 87.4 percent. Here are the measured Fix and Break rates.
+
+00:00:59.124 --> 00:01:07.620
+For the same prompt on every question, the formula gives 76.2 percent. The table says 76.2.
+
+00:01:07.704 --> 00:01:17.464
+For the matched fix, it gives 87.7 against 87.6 in the table. The rates are rounded, so that small gap is expected.
+
+00:01:18.448 --> 00:01:26.047
+Now differentiate. One more unit of Fix is worth one minus a. One more unit of Break costs a.
+
+00:01:26.131 --> 00:01:33.173
+So once accuracy is above one half, breaking costs more than fixing earns. That's Corollary 2.
+
+00:01:33.257 --> 00:01:44.991
+At 87.4 percent, a point of Break costs about 6.9 times what a point of Fix gains. The reason is simple: there are that many more right answers to break.
+
+00:01:45.975 --> 00:01:50.562
+Subtract the formula for two corrections, and a on its own cancels.
+
+00:01:50.562 --> 00:01:58.293
+Correction one wins when its extra fixing, weighted by one minus a, beats its extra breaking, weighted by a.
+
+00:01:58.377 --> 00:02:06.948
+So report both rates, not accuracy alone. This is plain counting, so it holds for any correction on any dataset.
