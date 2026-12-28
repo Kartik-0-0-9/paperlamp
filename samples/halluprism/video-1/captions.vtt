@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:03.150 --> 00:00:08.098
+Here is a street picture. The traffic cone is on the right of the parked car.
+
+00:00:08.182 --> 00:00:13.395
+Someone asks a vision and language model: is the cone to the left of the car?
+
+00:00:13.479 --> 00:00:19.158
+It says yes, with high confidence. The answer is wrong. But what kind of wrong is it?
+
+00:00:20.142 --> 00:00:25.460
+Maybe it couldn't see well. The cone may be small, blurred, or partly hidden.
+
+00:00:25.544 --> 00:00:30.775
+Maybe it hardly needed the picture, and would still say yes if the image were blank.
+
+00:00:30.859 --> 00:00:36.167
+Or maybe it saw the cone and the car, and got the relation between them backwards.
+
+00:00:37.151 --> 00:00:45.250
+A single confidence score can help decide whether the model should answer at all. It can't tell you which of these three things went wrong.
+
+00:00:46.234 --> 00:00:52.035
+HalluPrism asks the same thing again, under pressure. First it damages the picture. Blur.
+
+00:00:52.119 --> 00:00:53.479
+A tight crop.
+
+00:00:53.563 --> 00:00:54.659
+Darkness.
+
+00:00:54.743 --> 00:01:00.241
+And noise. The score V says how much the answer and its confidence change.
+
+00:01:00.325 --> 00:01:07.531
+Next, it swaps the picture for a blank one. The score L says how much of the confidence survives.
+
+00:01:07.615 --> 00:01:13.921
+Last, it makes the model look again and answer, and where it can, it swaps the relation, left for right.
+
+00:01:13.921 --> 00:01:20.259
+The score A rises when the answer wobbles, or when it stays the same though it should have changed.
+
+00:01:21.243 --> 00:01:24.795
+So every answer gets three scores in place of one.
+
+00:01:24.879 --> 00:01:33.587
+The authors call this its signature. It describes how the answer behaves under pressure. It doesn't prove what happens inside the model.
