@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:03.150 --> 00:00:13.246
+A natural idea is to multiply confidence by a penalty that gets smaller when V, L or A looks bad. When does that change which of two answers we trust more?
+
+00:00:14.230 --> 00:00:18.994
+Take two answers, i and j, and say that i has the higher confidence.
+
+00:00:19.078 --> 00:00:25.133
+Phi is the penalty, between zero and one. The new score is confidence times penalty.
+
+00:00:26.117 --> 00:00:30.644
+Flipped means that the new score of j is now above the new score of i.
+
+00:00:30.728 --> 00:00:34.297
+Put in the definition of the score on both sides.
+
+00:00:34.381 --> 00:00:45.989
+Divide by the confidence of j times the penalty of i. The order flips exactly when the ratio of penalties is larger than the ratio of confidences. That's Proposition 4.
+
+00:00:46.973 --> 00:00:55.571
+One thing the paper doesn't say. You may only divide like this if that product is positive. When it is, the two lines are equivalent.
+
+00:00:55.655 --> 00:01:04.594
+If the penalty of i is exactly zero, there's nothing to divide by. Then i drops to zero, and any answer with a positive score passes it.
+
+00:01:05.578 --> 00:01:13.682
+It isn't a corner case. In one of the scores the paper tests, the penalty is one minus the largest of V, L and A.
+
+00:01:13.766 --> 00:01:24.026
+L averages between 0.91 and 1. Whenever it reaches its cap of one, this score is zero, however confident the model was. That remark is mine.
+
+00:01:24.026 --> 00:01:30.079
+The paper makes a milder point, that saturated scores can distort the ranking.
+
+00:01:31.063 --> 00:01:38.632
+Say i has confidence 0.90 and j has 0.60. The ratio is 1.5.
+
+00:01:38.716 --> 00:01:53.312
+Give i a penalty of 0.5 and j a penalty of 0.8. That ratio is 1.6, which is more than 1.5. So i falls to 0.45, j to 0.48, and the order flips.
+
+00:01:54.296 --> 00:01:59.954
+A flip isn't bad in itself. It hurts when the penalty has little to do with which answer is right.
+
+00:01:59.954 --> 00:02:05.601
+The algebra tells you when flips happen, and the experiments show that here they often hurt.
