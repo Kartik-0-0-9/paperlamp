@@ -1,0 +1,15 @@
+# drawing, maths and video
+skia-python>=138
+ziamath>=0.12
+av>=14
+numpy>=2
+# reading papers
+beautifulsoup4>=4.12
+lxml>=5
+pypdf>=5
+latex2mathml>=3.77
+# the page
+flask>=3
+waitress>=3
+# the basic voice runs inside this
+wasmtime>=25

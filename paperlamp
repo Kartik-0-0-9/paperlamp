@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Starts Paperlamp. "./paperlamp help" lists what else it can do.
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+if [ ! -x "$here/.venv/bin/python" ]; then
+  echo "Paperlamp isn't installed yet. Run this first:  bash \"$here/install.sh\""
+  exit 1
+fi
+PYTHONPATH="$here/src" exec "$here/.venv/bin/python" -m paperlamp.cli "$@"

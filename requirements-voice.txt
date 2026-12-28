@@ -1,0 +1,2 @@
+# the natural offline voice, installed by ./paperlamp voice
+kokoro-onnx>=0.4.9

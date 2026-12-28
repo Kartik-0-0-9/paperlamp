@@ -1,0 +1,3260 @@
+{
+ "paper": {
+  "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+  "authors": [
+   "Aman Prakash",
+   "Sourish Dasgupta",
+   "Tanmoy Chakraborty"
+  ],
+  "id": "2608.29193",
+  "version": "v1",
+  "published": "2026-08-29",
+  "url": "https://arxiv.org/abs/2608.29193"
+ },
+ "videos": [
+  {
+   "scene": {
+    "title": "Sure, but why is it wrong?",
+    "takeaway": "Don't only ask *how sure* a model is. Ask *what makes its answer move*.",
+    "shots": [
+     {
+      "kind": "canvas",
+      "heading": "A confident wrong answer",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "This single confident answer can hide different risks."
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "pic",
+         "shape": "photo",
+         "photo": "street",
+         "x": 1,
+         "y": 3,
+         "w": 46,
+         "h": 28,
+         "label": "what the model is shown"
+        },
+        {
+         "id": "q",
+         "shape": "box",
+         "x": 53,
+         "y": 3,
+         "w": 46,
+         "h": 10,
+         "text": "Is the traffic cone to the left of the car?",
+         "tone": "lilac",
+         "size": 31
+        },
+        {
+         "id": "bot",
+         "shape": "icon",
+         "icon": "robot",
+         "x": 55,
+         "y": 19,
+         "w": 11,
+         "h": 12,
+         "tone": "sky"
+        },
+        {
+         "id": "go",
+         "shape": "arrow",
+         "x": 68,
+         "y": 25,
+         "to": [
+          75,
+          25
+         ],
+         "tone": "grey"
+        },
+        {
+         "id": "ans",
+         "shape": "box",
+         "x": 77,
+         "y": 19,
+         "w": 22,
+         "h": 12,
+         "text": "yes",
+         "size": 52,
+         "tone": "coral"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Here is a street picture. The traffic cone is on the right of the parked car.",
+        "show": [
+         "pic"
+        ],
+        "focus": [
+         "pic"
+        ]
+       },
+       {
+        "say": "Someone asks a vision and language model: is the cone to the left of the car?",
+        "show": [
+         "q"
+        ],
+        "focus": [
+         "q"
+        ]
+       },
+       {
+        "say": "It says yes, with high confidence. The answer is wrong. But what kind of wrong is it?",
+        "show": [
+         "bot",
+         "go",
+         "ans"
+        ],
+        "focus": [
+         "ans"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 1"
+      }
+     },
+     {
+      "kind": "bullets",
+      "heading": "One wrong answer, three possible reasons",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The cone may be small, blurred, or partly occluded, suggesting weak visual evidence."
+       },
+       {
+        "quote": "The model may still answer “yes” after the image is replaced with a blank canvas"
+       },
+       {
+        "quote": "It may also recognize both the cone and the car while reversing the left-right relation, suggesting cross-modal binding failure."
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "see",
+         "text": "It couldn't see well",
+         "detail": "the evidence in the picture is weak",
+         "tone": "sky"
+        },
+        {
+         "id": "prior",
+         "text": "It hardly needed the picture",
+         "detail": "the question alone made “yes” sound likely",
+         "tone": "mint"
+        },
+        {
+         "id": "bind",
+         "text": "It mixed up left and right",
+         "detail": "it saw both things, but joined them wrongly",
+         "tone": "coral"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Maybe it couldn't see well. The cone may be small, blurred, or partly hidden.",
+        "show": [
+         "see"
+        ],
+        "focus": [
+         "see"
+        ]
+       },
+       {
+        "say": "Maybe it hardly needed the picture, and would still say yes if the image were blank.",
+        "show": [
+         "prior"
+        ],
+        "focus": [
+         "prior"
+        ]
+       },
+       {
+        "say": "Or maybe it saw the cone and the car, and got the relation between them backwards.",
+        "show": [
+         "bind"
+        ],
+        "focus": [
+         "bind"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 1"
+      }
+     },
+     {
+      "kind": "statement",
+      "heading": "",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "while scalar uncertainty can help decide whether the model should abstain, it cannot explain the failure source."
+       }
+      ],
+      "data": {
+       "text": "One confidence score can help decide *whether* to answer",
+       "sub": "It can't say which of the three things went wrong"
+      },
+      "steps": [
+       {
+        "say": "A single confidence score can help decide whether the model should answer at all. It can't tell you which of these three things went wrong."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 1"
+      }
+     },
+     {
+      "kind": "canvas",
+      "heading": "HalluPrism's idea: push on the answer",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "We propose HalluPrism, a behavioral diagnostic that re-runs an answer after visual degradation, blank-image replacement, and grounding or relation checks."
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "pic",
+         "shape": "photo",
+         "photo": "street",
+         "x": 1,
+         "y": 2,
+         "w": 42,
+         "h": 25
+        },
+        {
+         "id": "q1",
+         "shape": "text",
+         "x": 1,
+         "y": 29,
+         "w": 44,
+         "h": 6,
+         "text": "Is the cone to the *left* of the car?",
+         "size": 28,
+         "over": true
+        },
+        {
+         "id": "q2",
+         "shape": "text",
+         "x": 1,
+         "y": 29,
+         "w": 44,
+         "h": 6,
+         "text": "Is the cone to the *right* of the car?",
+         "size": 28,
+         "over": true
+        },
+        {
+         "id": "v",
+         "shape": "box",
+         "x": 51,
+         "y": 2,
+         "w": 48,
+         "h": 9.6,
+         "text": "*V*  damage the picture",
+         "tone": "sky",
+         "size": 32
+        },
+        {
+         "id": "l",
+         "shape": "box",
+         "x": 51,
+         "y": 13.2,
+         "w": 48,
+         "h": 9.6,
+         "text": "*L*  take the picture away",
+         "tone": "mint",
+         "size": 32
+        },
+        {
+         "id": "a",
+         "shape": "box",
+         "x": 51,
+         "y": 24.4,
+         "w": 48,
+         "h": 9.6,
+         "text": "*A*  test the relation",
+         "tone": "coral",
+         "size": 32
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "HalluPrism asks the same thing again, under pressure. First it damages the picture. Blur.",
+        "show": [
+         "pic",
+         "q1",
+         "v"
+        ],
+        "focus": [
+         "pic",
+         "v",
+         "q1"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "blur"
+         }
+        ]
+       },
+       {
+        "say": "A tight crop.",
+        "focus": [
+         "pic",
+         "v",
+         "q1"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "crop"
+         }
+        ]
+       },
+       {
+        "say": "Darkness.",
+        "focus": [
+         "pic",
+         "v",
+         "q1"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "dark"
+         }
+        ]
+       },
+       {
+        "say": "And noise. The score V says how much the answer and its confidence change.",
+        "focus": [
+         "pic",
+         "v",
+         "q1"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "noise"
+         }
+        ]
+       },
+       {
+        "say": "Next, it swaps the picture for a blank one. The score L says how much of the confidence survives.",
+        "show": [
+         "l"
+        ],
+        "focus": [
+         "pic",
+         "l",
+         "q1"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "blank"
+         }
+        ]
+       },
+       {
+        "say": "Last, it makes the model look again and answer, and where it can, it swaps the relation, left for right. The score A rises when the answer wobbles, or when it stays the same though it should have changed.",
+        "show": [
+         "a",
+         "q2"
+        ],
+        "focus": [
+         "pic",
+         "a",
+         "q2"
+        ],
+        "set": [
+         {
+          "id": "pic",
+          "effect": "none"
+         },
+         {
+          "id": "q1",
+          "opacity": 0
+         }
+        ],
+        "speak": "Last, it makes the model look again and answer, and where it can, it swaps the relation, left for right. The score ay rises when the answer wobbles, or when it stays the same though it should have changed."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Page 1"
+      }
+     },
+     {
+      "kind": "flow",
+      "heading": "Three scores, read together",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The signature s(x) is a perturbation-response profile, not a decomposition of hidden mechanisms."
+       }
+      ],
+      "data": {
+       "nodes": [
+        {
+         "id": "ans",
+         "label": "One answer",
+         "tone": "grey"
+        },
+        {
+         "id": "v",
+         "label": "Damaged pictures",
+         "sub": "four kinds",
+         "tone": "sky"
+        },
+        {
+         "id": "l",
+         "label": "Blank picture",
+         "tone": "mint"
+        },
+        {
+         "id": "a",
+         "label": "Relation checks",
+         "tone": "coral"
+        },
+        {
+         "id": "s",
+         "label": "Its signature",
+         "sub": "$(V, L, A)$",
+         "tone": "lilac"
+        }
+       ],
+       "edges": [
+        {
+         "from": "ans",
+         "to": "v"
+        },
+        {
+         "from": "ans",
+         "to": "l"
+        },
+        {
+         "from": "ans",
+         "to": "a"
+        },
+        {
+         "from": "v",
+         "to": "s",
+         "label": "V"
+        },
+        {
+         "from": "l",
+         "to": "s",
+         "label": "L"
+        },
+        {
+         "from": "a",
+         "to": "s",
+         "label": "A"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "So every answer gets three scores in place of one.",
+        "show": [
+         "ans",
+         "v",
+         "l",
+         "a"
+        ]
+       },
+       {
+        "say": "The authors call this its signature. It describes how the answer behaves under pressure. It doesn't prove what happens inside the model.",
+        "show": [
+         "s"
+        ],
+        "focus": [
+         "s"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 2"
+      }
+     }
+    ],
+    "_where": [
+     "Section 1, page 1",
+     "Page 1",
+     "Section 1, page 2"
+    ],
+    "_unverified": 0,
+    "_added": 0,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "big",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [],
+   "where": [
+    {
+     "label": "Section 1, page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "This single confident answer can hide different risks.",
+     "shot": 1
+    },
+    {
+     "label": "Section 1, page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "The cone may be small, blurred, or partly occluded, suggesting weak visual evidence.",
+     "shot": 2
+    },
+    {
+     "label": "Section 1, page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "The model may still answer “yes” after the image is replaced with a blank canvas",
+     "shot": 2
+    },
+    {
+     "label": "Section 1, page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "It may also recognize both the cone and the car while reversing the left-right relation, suggesting cross-modal binding failure.",
+     "shot": 2
+    },
+    {
+     "label": "Section 1, page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "while scalar uncertainty can help decide whether the model should abstain, it cannot explain the failure source.",
+     "shot": 3
+    },
+    {
+     "label": "Page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "We propose HalluPrism, a behavioral diagnostic that re-runs an answer after visual degradation, blank-image replacement, and grounding or relation checks.",
+     "shot": 4
+    },
+    {
+     "label": "Section 1, page 2",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=2",
+     "quote": "The signature s(x) is a perturbation-response profile, not a decomposition of hidden mechanisms.",
+     "shot": 5
+    }
+   ],
+   "goal": "Why one confidence score can't explain a wrong answer",
+   "level": "big",
+   "maths": []
+  },
+  {
+   "scene": {
+    "title": "What the signature can and can't do",
+    "takeaway": "The signature helps say *what kind* of failure this is. It is *not* a better confidence score.",
+    "shots": [
+     {
+      "kind": "bars",
+      "heading": "It helps tell failures apart",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "improves AUROC over scalar confidence from 0.634 to 0.769 on HallusionBench, from 0.707 to 0.817 on VizWiz, from 0.823 to 0.839 on POPE, and from 0.722 to 0.724 on VSR."
+       }
+      ],
+      "data": {
+       "rows": [
+        {
+         "id": "h",
+         "label": "HallusionBench",
+         "values": [
+          0.634,
+          0.769
+         ]
+        },
+        {
+         "id": "z",
+         "label": "VizWiz",
+         "values": [
+          0.707,
+          0.817
+         ]
+        },
+        {
+         "id": "p",
+         "label": "POPE",
+         "values": [
+          0.823,
+          0.839
+         ]
+        },
+        {
+         "id": "s",
+         "label": "VSR",
+         "values": [
+          0.722,
+          0.724
+         ]
+        }
+       ],
+       "series": [
+        "confidence only",
+        "V, L and A"
+       ],
+       "min": 0.5,
+       "max": 1,
+       "decimals": 3,
+       "axis": "AUROC"
+      },
+      "steps": [
+       {
+        "say": "Can the signature tell one kind of failure from another? Higher bars are better, and one is perfect.",
+        "show": [
+         "h",
+         "z",
+         "p",
+         "s"
+        ]
+       },
+       {
+        "say": "On HallusionBench the score goes from 0.634 with confidence alone, to 0.769 with V, L and A. VizWiz also rises clearly.",
+        "focus": [
+         "h",
+         "z"
+        ]
+       },
+       {
+        "say": "On POPE the gain is small, and on VSR there is almost none. So how much it helps depends on the dataset.",
+        "focus": [
+         "p",
+         "s"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 5, page 10"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "But the three scores are tangled",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Visual inputs pass in 11/16 settings, while language and alignment inputs pass in 2/16 and 5/16."
+       },
+       {
+        "quote": "Only 18 of 48 source-target checks are diagonally aligned, so the coordinates should be interpreted jointly rather than as independent causal sources."
+       }
+      ],
+      "data": {
+       "rows": [
+        {
+         "id": "v",
+         "label": "ruin the picture",
+         "value": 11,
+         "tone": "sky"
+        },
+        {
+         "id": "l",
+         "label": "ruin the question",
+         "value": 2,
+         "tone": "mint"
+        },
+        {
+         "id": "a",
+         "label": "ruin the link",
+         "value": 5,
+         "tone": "coral"
+        }
+       ],
+       "max": 16,
+       "decimals": 0,
+       "axis": "checks passed, out of 16"
+      },
+      "steps": [
+       {
+        "say": "If V, L and A were three separate causes, ruining one thing should mostly move its own score.",
+        "show": [
+         "v",
+         "l",
+         "a"
+        ]
+       },
+       {
+        "say": "That held in 11 of 16 checks for the picture, but only 2 of 16 for the question, and 5 of 16 for the link between them.",
+        "focus": [
+         "v",
+         "l",
+         "a"
+        ]
+       },
+       {
+        "say": "That's 18 out of 48. So read the three together, as one pattern, and not as three separate causes."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 2; Page 1"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "It isn't a better confidence score",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "weighted, geometric, and max-penalty scalarizations underperform in AUROC. Qwen3-VL drops from 0.81 scalar AUROC to 0.73 for the best source-aware score."
+       }
+      ],
+      "data": {
+       "rows": [
+        {
+         "id": "g",
+         "label": "Gemma 4",
+         "values": [
+          0.81,
+          0.77
+         ]
+        },
+        {
+         "id": "m",
+         "label": "LLaVA-Mistral",
+         "values": [
+          0.84,
+          0.81
+         ]
+        },
+        {
+         "id": "c",
+         "label": "LLaVA-Vicuna",
+         "values": [
+          0.83,
+          0.78
+         ]
+        },
+        {
+         "id": "q",
+         "label": "Qwen3-VL",
+         "values": [
+          0.81,
+          0.73
+         ]
+        }
+       ],
+       "series": [
+        "confidence only",
+        "best mix with V, L, A"
+       ],
+       "min": 0.5,
+       "max": 1,
+       "decimals": 2,
+       "axis": "AUROC"
+      },
+      "steps": [
+       {
+        "say": "It's tempting to fold V, L and A into one improved confidence score, and use that to decide when to stay silent.",
+        "show": [
+         "g",
+         "m",
+         "c",
+         "q"
+        ]
+       },
+       {
+        "say": "The authors tried three simple ways. For all four models, even the best one ranked answers worse than plain confidence. Qwen fell from 0.81 to 0.73.",
+        "focus": [
+         "q"
+        ]
+       },
+       {
+        "say": "A learned formula might do better. The paper leaves that open."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 5, page 10"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "Choosing a fix by signature",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "On Qwen3-VL/VSR, generic prompting drops accuracy from 87.4% to 76.2% and breaks 15.5% of correct answers. Matched routing maintains 87.6% accuracy and lowers breakage to 2.7%."
+       }
+      ],
+      "data": {
+       "rows": [
+        {
+         "id": "n",
+         "label": "leave it alone",
+         "value": 87.4,
+         "tone": "grey"
+        },
+        {
+         "id": "g",
+         "label": "same prompt for all",
+         "value": 76.2,
+         "tone": "coral"
+        },
+        {
+         "id": "m",
+         "label": "fix matched to signature",
+         "value": 87.6,
+         "tone": "mint"
+        }
+       ],
+       "max": 100,
+       "decimals": 1,
+       "suffix": "%",
+       "axis": "accuracy, Qwen3-VL on VSR"
+      },
+      "steps": [
+       {
+        "say": "The signature can also choose which correction to try. Here is its clearest case. Telling the model to think step by step on every question cut accuracy from 87.4 to 76.2 percent.",
+        "show": [
+         "n",
+         "g"
+        ],
+        "focus": [
+         "g"
+        ]
+       },
+       {
+        "say": "It broke 15.5 percent of the answers that were already right. Matching the fix to the signature broke only 2.7 percent, and kept accuracy at 87.6.",
+        "show": [
+         "m"
+        ],
+        "focus": [
+         "m"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 1, page 3"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "Across all 16 settings",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "with pooled accuracy 75.9% versus 75.7% for generic prompting and 76.6% without intervention."
+       }
+      ],
+      "data": {
+       "rows": [
+        {
+         "id": "n",
+         "label": "leave it alone",
+         "value": 76.6,
+         "tone": "grey"
+        },
+        {
+         "id": "g",
+         "label": "same prompt for all",
+         "value": 75.7,
+         "tone": "coral"
+        },
+        {
+         "id": "m",
+         "label": "fix matched to signature",
+         "value": 75.9,
+         "tone": "mint"
+        }
+       ],
+       "max": 100,
+       "decimals": 1,
+       "suffix": "%",
+       "axis": "pooled accuracy"
+      },
+      "steps": [
+       {
+        "say": "Over all the settings together, though, leaving the answer alone was still the most accurate, at 76.6 percent.",
+        "show": [
+         "n",
+         "g",
+         "m"
+        ],
+        "focus": [
+         "n"
+        ]
+       },
+       {
+        "say": "So the point of matching isn't higher accuracy everywhere. It's doing less harm where a blunt fix would break good answers.",
+        "focus": [
+         "m"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 5, page 10"
+      }
+     }
+    ],
+    "_where": [
+     "Section 5, page 10",
+     "Section 1, page 2",
+     "Page 1",
+     "Section 1, page 3"
+    ],
+    "_unverified": 0,
+    "_added": 0,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "big",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [],
+   "where": [
+    {
+     "label": "Section 5, page 10",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=10",
+     "quote": "improves AUROC over scalar confidence from 0.634 to 0.769 on HallusionBench, from 0.707 to 0.817 on VizWiz, from 0.823 to 0.839 on POPE, and from 0.722 to 0.724 on VSR.",
+     "shot": 1
+    },
+    {
+     "label": "Section 1, page 2",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=2",
+     "quote": "Visual inputs pass in 11/16 settings, while language and alignment inputs pass in 2/16 and 5/16.",
+     "shot": 2
+    },
+    {
+     "label": "Page 1",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=1",
+     "quote": "Only 18 of 48 source-target checks are diagonally aligned, so the coordinates should be interpreted jointly rather than as independent causal sources.",
+     "shot": 2
+    },
+    {
+     "label": "Section 5, page 10",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=10",
+     "quote": "weighted, geometric, and max-penalty scalarizations underperform in AUROC. Qwen3-VL drops from 0.81 scalar AUROC to 0.73 for the best source-aware score.",
+     "shot": 3
+    },
+    {
+     "label": "Section 1, page 3",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=3",
+     "quote": "On Qwen3-VL/VSR, generic prompting drops accuracy from 87.4% to 76.2% and breaks 15.5% of correct answers. Matched routing maintains 87.6% accuracy and lowers breakage to 2.7%.",
+     "shot": 4
+    },
+    {
+     "label": "Section 5, page 10",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=10",
+     "quote": "with pooled accuracy 75.9% versus 75.7% for generic prompting and 76.6% without intervention.",
+     "shot": 5
+    }
+   ],
+   "goal": "Where the signature helps, and where the paper says it doesn't",
+   "level": "big",
+   "maths": []
+  },
+  {
+   "scene": {
+    "title": "How V, L and A are scored",
+    "takeaway": "*V*: does damage change the answer? *L*: does it stay sure with no picture? *A*: does it keep the relation straight?",
+    "shots": [
+     {
+      "kind": "equation",
+      "heading": "V: does damage change the answer?",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The larger flip weight makes changed answers the primary signal of visual fragility."
+       },
+       {
+        "quote": "reduce brightness to 30% of original"
+       }
+      ],
+      "data": {
+       "tex": "V=0.6\\cdot\\hl{flip}{\\frac{1}{K}\\sum_{k=1}^{K=4}\\text{flip}(\\hat{y},\\tilde{y}_{k}^{v})}+0.4\\cdot\\hl{conf}{\\min\\left(2\\cdot\\frac{1}{K}\\sum_{k=1}^{K=4}\\Delta c(\\hat{y},\\tilde{y}_{k}^{v}),1\\right)}",
+       "labels": [
+        {
+         "id": "flip",
+         "text": "share of the 4 damaged pictures that change the answer"
+        },
+        {
+         "id": "conf",
+         "text": "how far the confidence moves, doubled, at most 1"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "V compares the first answer with the answers to four damaged pictures: blurred, cropped, darkened and noisy.",
+        "show": [
+         "eq"
+        ]
+       },
+       {
+        "say": "The first part counts flips. A flip is one if the answer changes, and zero if it doesn't. This part has the larger weight, 0.6.",
+        "show": [
+         "flip"
+        ],
+        "focus": [
+         "flip"
+        ]
+       },
+       {
+        "say": "The second part, with weight 0.4, catches softer changes: how far the confidence moves, even when the answer stays the same.",
+        "show": [
+         "conf"
+        ],
+        "focus": [
+         "conf"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 3, Eq. 3, page 5"
+      }
+     },
+     {
+      "kind": "equation",
+      "heading": "L: does it stay sure with no picture?",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "We replace the image with a uniform blank image"
+       },
+       {
+        "quote": "means that confidence is largely retained after image removal, even when the blank- image answer differs from the clean answer."
+       }
+      ],
+      "data": {
+       "tex": "L\\equiv L_{\\text{conf}}=\\min\\left(\\frac{\\hl{blank}{c(\\tilde{y}^{\\ell})}}{\\hl{clean}{c(\\hat{y})}+\\epsilon},\\,1\\right)",
+       "labels": [
+        {
+         "id": "clean",
+         "text": "confidence with the real picture"
+        },
+        {
+         "id": "blank",
+         "text": "confidence with a blank picture"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "L is a ratio. Below the line is the confidence with the real picture.",
+        "show": [
+         "eq",
+         "clean"
+        ],
+        "focus": [
+         "clean"
+        ]
+       },
+       {
+        "say": "Above it is the confidence when the picture is blank. The result is capped at one.",
+        "show": [
+         "blank"
+        ],
+        "focus": [
+         "blank"
+        ]
+       },
+       {
+        "say": "An L close to one means the model is about as sure without the picture. Its blank-picture answer may still be a different one, so L alone doesn't prove that it ignored the image."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 3, Eq. 4, page 5"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "A made-up example of L",
+      "origin": "illustration",
+      "sources": [],
+      "data": {
+       "rows": [
+        {
+         "id": "real",
+         "label": "real picture",
+         "value": 0.9,
+         "tone": "sky"
+        },
+        {
+         "id": "blank",
+         "label": "blank picture",
+         "value": 0.81,
+         "tone": "mint"
+        },
+        {
+         "id": "L",
+         "label": "L",
+         "value": 0.9,
+         "tone": "lamp"
+        }
+       ],
+       "max": 1,
+       "decimals": 2,
+       "axis": "invented numbers"
+      },
+      "steps": [
+       {
+        "say": "Say the confidence is 0.90 with the real picture, and 0.81 with a blank one.",
+        "show": [
+         "real",
+         "blank"
+        ]
+       },
+       {
+        "say": "Then L is 0.81 divided by 0.90, which is 0.90. These numbers are mine, not the paper's.",
+        "show": [
+         "L"
+        ],
+        "focus": [
+         "L"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "illustration",
+       "text": "Illustration, not the paper's data"
+      }
+     },
+     {
+      "kind": "equation",
+      "heading": "A: does it keep the relation straight?",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The relation component receives larger weight because it gives a sharper binding stress."
+       },
+       {
+        "quote": "A relation-sensitive model should not preserve the same normalized answer under both prompts."
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "g",
+         "tex": "\\hl{pg}{P_{g}}=0.5\\cdot\\text{flip}(\\hat{y},\\tilde{y}_{\\text{ground}}^{a})+\\min(\\Delta c(\\hat{y},\\tilde{y}_{\\text{ground}}^{a}),0.5)",
+         "note": "look again, then answer"
+        },
+        {
+         "id": "r",
+         "tex": "\\hl{pr}{P_{r}}=\\mathbf{1}[\\text{available}]\\cdot\\mathbf{1}[\\text{norm}(\\tilde{y}_{\\text{rel}}^{a})=\\text{norm}(\\hat{y})]",
+         "note": "swap left and right"
+        },
+        {
+         "id": "a",
+         "tex": "A=\\begin{cases}\\min((1-\\lambda)\\hl{pg}{P_{g}}+\\lambda\\hl{pr}{P_{r}},1),&\\text{if available,}\\\\ \\min(\\hl{pg}{P_{g}},1),&\\text{otherwise,}\\end{cases}",
+         "note": "join the two, with $\\lambda=0.6$"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "A has two parts. In the first, the model must describe the picture before it answers again. This part grows if the answer or its confidence shifts.",
+        "show": [
+         "g"
+        ],
+        "focus": [
+         "g",
+         "pg"
+        ],
+        "speak": "Ay has two parts. In the first, the model must describe the picture before it answers again. This part grows if the answer or its confidence shifts."
+       },
+       {
+        "say": "In the second, the relation is swapped, so the right answer should change. This part is one if the model gives the same answer anyway.",
+        "show": [
+         "r"
+        ],
+        "focus": [
+         "r",
+         "pr"
+        ]
+       },
+       {
+        "say": "When a swap is possible, the second part counts for more, with a weight of 0.6. When it isn't, A uses the first part alone.",
+        "show": [
+         "a"
+        ],
+        "focus": [
+         "a"
+        ],
+        "speak": "When a swap is possible, the second part counts for more, with a weight of 0.6. When it isn't, ay uses the first part alone."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 3, Eq. 6, page 5"
+      }
+     },
+     {
+      "kind": "canvas",
+      "heading": "What it costs",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The protocol uses one forward pass, four visual perturbation passes, one blank-image pass, and 1-2 alignment passes, depending on whether relation perturbation is available. No model is retrained."
+       },
+       {
+        "quote": "It is more suitable as an audit-time diagnostic, a high-risk inference-time check, or a routing layer for cases where generic correction may damage correct answers."
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "n1",
+         "shape": "box",
+         "x": 2,
+         "y": 4,
+         "w": 22,
+         "h": 12,
+         "text": "clean",
+         "tone": "grey"
+        },
+        {
+         "id": "n2",
+         "shape": "box",
+         "x": 26.7,
+         "y": 4,
+         "w": 22,
+         "h": 12,
+         "text": "blur",
+         "tone": "sky"
+        },
+        {
+         "id": "n3",
+         "shape": "box",
+         "x": 51.3,
+         "y": 4,
+         "w": 22,
+         "h": 12,
+         "text": "crop",
+         "tone": "sky"
+        },
+        {
+         "id": "n4",
+         "shape": "box",
+         "x": 76,
+         "y": 4,
+         "w": 22,
+         "h": 12,
+         "text": "dark",
+         "tone": "sky"
+        },
+        {
+         "id": "n5",
+         "shape": "box",
+         "x": 2,
+         "y": 20,
+         "w": 22,
+         "h": 12,
+         "text": "noise",
+         "tone": "sky"
+        },
+        {
+         "id": "n6",
+         "shape": "box",
+         "x": 26.7,
+         "y": 20,
+         "w": 22,
+         "h": 12,
+         "text": "blank",
+         "tone": "mint"
+        },
+        {
+         "id": "n7",
+         "shape": "box",
+         "x": 51.3,
+         "y": 20,
+         "w": 22,
+         "h": 12,
+         "text": "look again",
+         "tone": "coral"
+        },
+        {
+         "id": "n8",
+         "shape": "box",
+         "x": 76,
+         "y": 20,
+         "w": 22,
+         "h": 12,
+         "text": "swap, if possible",
+         "tone": "coral",
+         "size": 27
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "The price is seven or eight runs of the model for each question, in place of one.",
+        "show": [
+         "n1",
+         "n2",
+         "n3",
+         "n4",
+         "n5",
+         "n6",
+         "n7",
+         "n8"
+        ]
+       },
+       {
+        "say": "Nothing is retrained. But it means HalluPrism suits audits and risky cases more than every quick question."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 3, page 6; Appendix F.6, page 47"
+      }
+     }
+    ],
+    "_where": [
+     "Section 3, Eq. 3 and Eq. 4 and Eq. 6, page 5",
+     "Appendix F.6, page 47"
+    ],
+    "_unverified": 0,
+    "_added": 0,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "deep",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [],
+   "where": [
+    {
+     "label": "Section 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "The larger flip weight makes changed answers the primary signal of visual fragility.",
+     "shot": 1
+    },
+    {
+     "label": "Section 3, page 4",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=4",
+     "quote": "reduce brightness to 30% of original",
+     "shot": 1
+    },
+    {
+     "label": "Section 3, Eq. 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "",
+     "shot": 1
+    },
+    {
+     "label": "Section 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "We replace the image with a uniform blank image",
+     "shot": 2
+    },
+    {
+     "label": "Section 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "means that confidence is largely retained after image removal, even when the blank- image answer differs from the clean answer.",
+     "shot": 2
+    },
+    {
+     "label": "Section 3, Eq. 4, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "",
+     "shot": 2
+    },
+    {
+     "label": "Section 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "The relation component receives larger weight because it gives a sharper binding stress.",
+     "shot": 4
+    },
+    {
+     "label": "Section 3, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "A relation-sensitive model should not preserve the same normalized answer under both prompts.",
+     "shot": 4
+    },
+    {
+     "label": "Section 3, Eq. 6, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "",
+     "shot": 4
+    },
+    {
+     "label": "Section 3, Eq. 6, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "",
+     "shot": 4
+    },
+    {
+     "label": "Section 3, Eq. 6, page 5",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=5",
+     "quote": "",
+     "shot": 4
+    },
+    {
+     "label": "Section 3, page 6",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=6",
+     "quote": "The protocol uses one forward pass, four visual perturbation passes, one blank-image pass, and 1-2 alignment passes, depending on whether relation perturbation is available. No model is retrained.",
+     "shot": 5
+    },
+    {
+     "label": "Appendix F.6, page 47",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=47",
+     "quote": "It is more suitable as an audit-time diagnostic, a high-risk inference-time check, or a routing layer for cases where generic correction may damage correct answers.",
+     "shot": 5
+    }
+   ],
+   "goal": "What each of the three scores measures, term by term",
+   "level": "deep",
+   "maths": [
+    {
+     "kind": "equation",
+     "title": "V: does damage change the answer?",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mi>V</mi><mo>=</mo><mn>0.6</mn><mo>·</mo><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow></msubsup><mtext>flip</mtext><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>k</mi></mrow><mrow><mi>v</mi></mrow></msubsup><mo stretchy=\"false\">)</mo></mrow><mo>+</mo><mn>0.4</mn><mo>·</mo><mrow><mo>min</mo><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">(</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow></msubsup><mi>Δ</mi><mi>c</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>k</mi></mrow><mrow><mi>v</mi></mrow></msubsup><mo stretchy=\"false\">)</mo><mo>,</mo><mn>1</mn><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">)</mo></mrow></mrow></mrow></math>",
+       "text": ""
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow></msubsup><mtext>flip</mtext><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>k</mi></mrow><mrow><mi>v</mi></mrow></msubsup><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "share of the 4 damaged pictures that change the answer"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mo>min</mo><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">(</mo><mn>2</mn><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>K</mi></mrow></mfrac><msubsup><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>K</mi><mo>=</mo><mn>4</mn></mrow></msubsup><mi>Δ</mi><mi>c</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>k</mi></mrow><mrow><mi>v</mi></mrow></msubsup><mo stretchy=\"false\">)</mo><mo>,</mo><mn>1</mn><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+       "text": "how far the confidence moves, doubled, at most 1"
+      }
+     ],
+     "links": [
+      {
+       "label": "Section 3, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      },
+      {
+       "label": "Section 3, page 4",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=4"
+      },
+      {
+       "label": "Section 3, Eq. 3, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "L: does it stay sure with no picture?",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mi>L</mi><mo>≡</mo><msub><mi>L</mi><mrow><mtext>conf</mtext></mrow></msub><mo>=</mo><mo>min</mo><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">(</mo><mfrac><mrow><mrow><mi>c</mi><mo stretchy=\"false\">(</mo><msup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>ℓ</mi></mrow></msup><mo stretchy=\"false\">)</mo></mrow></mrow><mrow><mrow><mi>c</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo stretchy=\"false\">)</mo></mrow><mo>+</mo><mi>ϵ</mi></mrow></mfrac><mo>,</mo><mspace width=\"0.167em\"></mspace><mn>1</mn><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">)</mo></mrow></mrow></math>",
+       "text": ""
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>c</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "confidence with the real picture"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>c</mi><mo stretchy=\"false\">(</mo><msup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>ℓ</mi></mrow></msup><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "confidence with a blank picture"
+      }
+     ],
+     "links": [
+      {
+       "label": "Section 3, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      },
+      {
+       "label": "Section 3, Eq. 4, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "A: does it keep the relation straight?",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mrow><msub><mi>P</mi><mrow><mi>g</mi></mrow></msub></mrow><mo>=</mo><mn>0.5</mn><mo>·</mo><mtext>flip</mtext><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mtext>ground</mtext></mrow><mrow><mi>a</mi></mrow></msubsup><mo stretchy=\"false\">)</mo><mo>+</mo><mo>min</mo><mo stretchy=\"false\">(</mo><mi>Δ</mi><mi>c</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo>,</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mtext>ground</mtext></mrow><mrow><mi>a</mi></mrow></msubsup><mo stretchy=\"false\">)</mo><mo>,</mo><mn>0.5</mn><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "look again, then answer"
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mrow><msub><mi>P</mi><mrow><mi>r</mi></mrow></msub></mrow><mo>=</mo><mrow><mn mathvariant=\"bold\">1</mn></mrow><mo stretchy=\"false\">[</mo><mtext>available</mtext><mo stretchy=\"false\">]</mo><mo>·</mo><mrow><mn mathvariant=\"bold\">1</mn></mrow><mo stretchy=\"false\">[</mo><mtext>norm</mtext><mo stretchy=\"false\">(</mo><msubsup><mover><mrow><mi>y</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mtext>rel</mtext></mrow><mrow><mi>a</mi></mrow></msubsup><mo stretchy=\"false\">)</mo><mo>=</mo><mtext>norm</mtext><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mrow><mi>y</mi></mrow><mo>^</mo></mover><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">]</mo></mrow></math>",
+       "text": "swap left and right"
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">{</mo><mtable><mtr><mtd columnalign=\"left\"><mo>min</mo><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo stretchy=\"false\">)</mo><mrow><msub><mi>P</mi><mrow><mi>g</mi></mrow></msub></mrow><mo>+</mo><mi>λ</mi><mrow><msub><mi>P</mi><mrow><mi>r</mi></mrow></msub></mrow><mo>,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>,</mo></mtd><mtd columnalign=\"left\"><mtext>if available,</mtext></mtd></mtr><mtr><mtd columnalign=\"left\"><mo>min</mo><mo stretchy=\"false\">(</mo><mrow><msub><mi>P</mi><mrow><mi>g</mi></mrow></msub></mrow><mo>,</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>,</mo></mtd><mtd columnalign=\"left\"><mtext>otherwise,</mtext></mtd></mtr></mtable></mrow></mrow></math>",
+       "text": "join the two, with <math display=\"inline\"><mrow><mi>λ</mi><mo>=</mo><mn>0.6</mn></mrow></math>"
+      }
+     ],
+     "links": [
+      {
+       "label": "Section 3, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      },
+      {
+       "label": "Section 3, Eq. 6, page 5",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": {
+    "title": "Why confidence can't name the failure",
+    "takeaway": "If one confidence value covers *several kinds* of failure, no rule that sees only confidence can tell them apart.",
+    "shots": [
+     {
+      "kind": "statement",
+      "heading": "",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Even if scalar confidence is useful for abstention, it cannot diagnose whether an error is an object hallu- cination"
+       }
+      ],
+      "data": {
+       "text": "Can confidence alone tell *which kind* of failure this is?",
+       "sub": "Proposition 1 answers with a yes-or-no condition"
+      },
+      "steps": [
+       {
+        "say": "Suppose all you know about an answer is its confidence. Could a clever enough rule work out which kind of failure it is?"
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.1, page 18"
+      }
+     },
+     {
+      "kind": "symbols",
+      "heading": "The pieces",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Let X denote the input-output instance, C = c(X) ∈ [0, 1] denote scalar confidence"
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "C",
+         "tex": "C=c(X)",
+         "text": "the model's confidence, from 0 to 1",
+         "tone": "sky"
+        },
+        {
+         "id": "F",
+         "tex": "F",
+         "text": "the kind of failure, or None if the answer is right",
+         "tone": "coral"
+        },
+        {
+         "id": "h",
+         "tex": "h(C)",
+         "text": "any diagnosis rule that sees only $C$",
+         "tone": "mint"
+        },
+        {
+         "id": "B",
+         "tex": "B",
+         "text": "a range of confidence values that really occurs",
+         "tone": "lilac"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "C is the confidence. F is the true kind of failure, with None for a correct answer.",
+        "show": [
+         "C",
+         "F"
+        ],
+        "focus": [
+         "C",
+         "F"
+        ]
+       },
+       {
+        "say": "A rule h may be as clever as you like, but it only sees C. So it must give the same label to every answer with the same confidence.",
+        "show": [
+         "h"
+        ],
+        "focus": [
+         "h"
+        ]
+       },
+       {
+        "say": "And B is some range of confidence values that comes up with positive probability.",
+        "show": [
+         "B"
+        ],
+        "focus": [
+         "B"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.1, page 17"
+      }
+     },
+     {
+      "kind": "theorem",
+      "heading": "The claim",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "A zero-error diagnosis rule h(C) exists if and only if F is measurable with respect to C. Equivalently, for almost every confidence value c, the conditional distribution P(F | C = c) must place all mass on one label."
+       }
+      ],
+      "data": {
+       "label": "Proposition 1",
+       "name": "scalar non-identifiability",
+       "assume": [
+        "the rule $h$ sees only $C$"
+       ],
+       "claim": "$h(C)=F$ with no errors is possible *exactly when* each confidence value goes with a single kind of failure"
+      },
+      "steps": [
+       {
+        "say": "Here is the claim. A rule with no errors exists exactly when F is a function of C.",
+        "show": [
+         "a1",
+         "claim"
+        ],
+        "focus": [
+         "claim"
+        ]
+       },
+       {
+        "say": "In other words, knowing the confidence would already have to settle the kind of failure. Measurable is the careful word for that."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.1, page 18"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "A made-up case at confidence 0.9",
+      "origin": "illustration",
+      "sources": [],
+      "data": {
+       "rows": [
+        {
+         "id": "o",
+         "label": "object",
+         "value": 0.5,
+         "tone": "sky"
+        },
+        {
+         "id": "r",
+         "label": "relation",
+         "value": 0.3,
+         "tone": "coral"
+        },
+        {
+         "id": "a",
+         "label": "attribute",
+         "value": 0.2,
+         "tone": "mint"
+        }
+       ],
+       "max": 1,
+       "decimals": 1,
+       "axis": "P(F | C = 0.9), invented"
+      },
+      "steps": [
+       {
+        "say": "Say that among wrong answers with confidence 0.9, half are object errors, three in ten are relation errors, and two in ten are attribute errors.",
+        "show": [
+         "o",
+         "r",
+         "a"
+        ]
+       },
+       {
+        "say": "The best the rule can do is always say object. It's right half the time and wrong half the time: one minus the tallest bar.",
+        "focus": [
+         "o"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "illustration",
+       "text": "Illustration, not the paper's data"
+      }
+     },
+     {
+      "kind": "derivation",
+      "heading": "Why every rule must err",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The best scalar rule at confidence value C = c selects the label with largest conditional probability"
+       },
+       {
+        "quote": "If this value is positive, every scalar-confidence-only diagnosis rule has positive error on B."
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "l1",
+         "tex": "P(h(C)\\neq F\\mid C=c)=1-P(F=h(c)\\mid C=c)",
+         "why": "at a fixed $c$ the rule gives one label, $h(c)$",
+         "basis": "added",
+         "_status": "added"
+        },
+        {
+         "id": "l2",
+         "tex": "\\geq 1-\\max_{f}P(F=f\\mid C=c)",
+         "why": "no label is likelier than the likeliest",
+         "basis": "paper",
+         "_status": "found"
+        },
+        {
+         "id": "l3",
+         "tex": "\\mathbb{E}\\left[1-\\max_{f\\in\\mathcal{F}\\cup\\{\\text{None}\\}}P(F=f\\mid C)\\mid C\\in B\\right]>0",
+         "why": "assumed: on $B$ the best guess isn't always certain",
+         "basis": "paper",
+         "_status": "found"
+        },
+        {
+         "id": "l4",
+         "tex": "\\Rightarrow\\; P(h(C)\\neq F\\mid C\\in B)>0",
+         "why": "average the first two lines over $B$",
+         "basis": "added",
+         "_status": "added"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Fix a confidence value c. The rule gives one label there, so its error is one minus the chance that this label is right. That line is mine. The paper starts from the next one.",
+        "show": [
+         "l1"
+        ],
+        "focus": [
+         "l1"
+        ]
+       },
+       {
+        "say": "No label can beat the most likely one, so the error is at least one minus the largest probability.",
+        "show": [
+         "l2"
+        ],
+        "focus": [
+         "l2"
+        ]
+       },
+       {
+        "say": "Now assume that on B this lower bound is positive on average. That's equation 11.",
+        "show": [
+         "l3"
+        ],
+        "focus": [
+         "l3"
+        ]
+       },
+       {
+        "say": "Averaging over B gives the result: whatever the rule is, it makes errors there.",
+        "show": [
+         "l4"
+        ],
+        "focus": [
+         "l4"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "added",
+       "text": "Appendix A.1, Eq. 11, page 18. + marks steps that aren't in the paper"
+      }
+     },
+     {
+      "kind": "bullets",
+      "heading": "What it does and doesn't say",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "This motivates the failure-family diagnosis experiment"
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "b1",
+         "text": "Confidence can still be useful",
+         "detail": "for ranking answers by how likely they are to be right",
+         "tone": "mint"
+        },
+        {
+         "id": "b2",
+         "text": "But it can't name the failure",
+         "detail": "unless each confidence value has only one kind",
+         "tone": "coral"
+        },
+        {
+         "id": "b3",
+         "text": "It doesn't prove that V, L and A do better",
+         "detail": "the experiments have to show that",
+         "tone": "sky"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "So confidence can still rank answers. It just can't name the failure, unless each value goes with only one kind.",
+        "show": [
+         "b1",
+         "b2"
+        ],
+        "focus": [
+         "b1",
+         "b2"
+        ]
+       },
+       {
+        "say": "And notice what's missing. The proposition says nothing about V, L and A being enough. That part rests on the experiments.",
+        "show": [
+         "b3"
+        ],
+        "focus": [
+         "b3"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.1, page 18"
+      }
+     }
+    ],
+    "_where": [
+     "Appendix A.1, Eq. 11, page 18"
+    ],
+    "_unverified": 0,
+    "_added": 2,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "deep",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [
+    {
+     "shot": 5,
+     "kind": "added",
+     "tex": "P(h(C)\\neq F\\mid C=c)=1-P(F=h(c)\\mid C=c)",
+     "text": "This step isn't in the paper. The AI added it, and it hasn't been checked. Work it through yourself."
+    },
+    {
+     "shot": 5,
+     "kind": "added",
+     "tex": "\\Rightarrow\\; P(h(C)\\neq F\\mid C\\in B)>0",
+     "text": "This step isn't in the paper. The AI added it, and it hasn't been checked. Work it through yourself."
+    }
+   ],
+   "where": [
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "Even if scalar confidence is useful for abstention, it cannot diagnose whether an error is an object hallu- cination",
+     "shot": 1
+    },
+    {
+     "label": "Appendix A.1, page 17",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=17",
+     "quote": "Let X denote the input-output instance, C = c(X) ∈ [0, 1] denote scalar confidence",
+     "shot": 2
+    },
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "A zero-error diagnosis rule h(C) exists if and only if F is measurable with respect to C. Equivalently, for almost every confidence value c, the conditional distribution P(F | C = c) must place all mass on one label.",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "The best scalar rule at confidence value C = c selects the label with largest conditional probability",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "If this value is positive, every scalar-confidence-only diagnosis rule has positive error on B.",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.1, Eq. 11, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.1, page 18",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=18",
+     "quote": "This motivates the failure-family diagnosis experiment",
+     "shot": 6
+    }
+   ],
+   "goal": "Proposition 1 and its proof: when confidence can and can't tell failures apart",
+   "level": "deep",
+   "maths": [
+    {
+     "kind": "symbols",
+     "title": "The pieces",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"inline\"><mrow><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy=\"false\">(</mo><mi>X</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "the model&#x27;s confidence, from 0 to 1"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>F</mi></mrow></math>",
+       "text": "the kind of failure, or None if the answer is right"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>h</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "any diagnosis rule that sees only <math display=\"inline\"><mrow><mi>C</mi></mrow></math>"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>B</mi></mrow></math>",
+       "text": "a range of confidence values that really occurs"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.1, page 17",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=17"
+      }
+     ]
+    },
+    {
+     "kind": "theorem",
+     "title": "Proposition 1: scalar non-identifiability",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "",
+       "text": "<b>Given</b> the rule <math display=\"inline\"><mrow><mi>h</mi></mrow></math> sees only <math display=\"inline\"><mrow><mi>C</mi></mrow></math>"
+      },
+      {
+       "math": "",
+       "text": "<b>Then</b> <math display=\"inline\"><mrow><mi>h</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>F</mi></mrow></math> with no errors is possible <b>exactly when</b> each confidence value goes with a single kind of failure"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.1, page 18",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=18"
+      }
+     ]
+    },
+    {
+     "kind": "derivation",
+     "title": "Why every rule must err",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mi>P</mi><mo stretchy=\"false\">(</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>≠</mo><mi>F</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy=\"false\">(</mo><mi>F</mi><mo>=</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>c</mi><mo stretchy=\"false\">)</mo><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "at a fixed <math display=\"inline\"><mrow><mi>c</mi></mrow></math> the rule gives one label, <math display=\"inline\"><mrow><mi>h</mi><mo stretchy=\"false\">(</mo><mi>c</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "status": "added",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mo>≥</mo><mn>1</mn><mo>−</mo><msub><mo>max</mo><mrow><mi>f</mi></mrow></msub><mi>P</mi><mo stretchy=\"false\">(</mo><mi>F</mi><mo>=</mo><mi>f</mi><mo>∣</mo><mi>C</mi><mo>=</mo><mi>c</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "no label is likelier than the likeliest",
+       "status": "found",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mi>𝔼</mi><mrow><mo stretchy=\"true\" fence=\"true\" form=\"prefix\">[</mo><mn>1</mn><mo>−</mo><msub><mo>max</mo><mrow><mi>f</mi><mo>∈</mo><mi>ℱ</mi><mo>∪</mo><mo stretchy=\"false\">{</mo><mtext>None</mtext><mo stretchy=\"false\">}</mo></mrow></msub><mi>P</mi><mo stretchy=\"false\">(</mo><mi>F</mi><mo>=</mo><mi>f</mi><mo>∣</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>∣</mo><mi>C</mi><mo>∈</mo><mi>B</mi><mo stretchy=\"true\" fence=\"true\" form=\"postfix\">]</mo></mrow><mo>&gt;</mo><mn>0</mn></mrow></math>",
+       "text": "assumed: on <math display=\"inline\"><mrow><mi>B</mi></mrow></math> the best guess isn&#x27;t always certain",
+       "status": "found",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mo>⇒</mo><mspace width=\"0.278em\"></mspace><mi>P</mi><mo stretchy=\"false\">(</mo><mi>h</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>≠</mo><mi>F</mi><mo>∣</mo><mi>C</mi><mo>∈</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>",
+       "text": "average the first two lines over <math display=\"inline\"><mrow><mi>B</mi></mrow></math>",
+       "status": "added",
+       "how": ""
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.1, page 18",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=18"
+      },
+      {
+       "label": "Appendix A.1, Eq. 11, page 18",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": {
+    "title": "When a penalty flips the ranking",
+    "takeaway": "A penalty reorders two answers exactly when its *ratio* beats the *ratio of their confidences*.",
+    "shots": [
+     {
+      "kind": "statement",
+      "heading": "",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Many source-aware confidence rules have the multiplicative form"
+       }
+      ],
+      "data": {
+       "text": "Shrink confidence when V, L or A looks bad. Does the *order* of answers survive?",
+       "sub": "The order is all that matters when you choose which answers to trust"
+      },
+      "steps": [
+       {
+        "say": "A natural idea is to multiply confidence by a penalty that gets smaller when V, L or A looks bad. When does that change which of two answers we trust more?"
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.4, page 19"
+      }
+     },
+     {
+      "kind": "symbols",
+      "heading": "The pieces",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Consider two examples i and j with scalar confidences"
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "C",
+         "tex": "C_{i},\\ C_{j}",
+         "text": "the confidences of two answers",
+         "tone": "sky"
+        },
+        {
+         "id": "p",
+         "tex": "\\phi(S)\\in[0,1]",
+         "text": "the penalty, worked out from $S=(V,L,A)$",
+         "tone": "coral"
+        },
+        {
+         "id": "t",
+         "tex": "\\tilde{C}=C\\cdot\\phi(S)",
+         "text": "the new score",
+         "tone": "mint"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Take two answers, i and j, and say that i has the higher confidence.",
+        "show": [
+         "C"
+        ],
+        "focus": [
+         "C"
+        ]
+       },
+       {
+        "say": "Phi is the penalty, between zero and one. The new score is confidence times penalty.",
+        "show": [
+         "p",
+         "t"
+        ],
+        "focus": [
+         "p",
+         "t"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.4, page 20"
+      }
+     },
+     {
+      "kind": "derivation",
+      "heading": "The proof, line by line",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The source-aware ranking reverses the scalar-confidence ranking when"
+       },
+       {
+        "quote": "Dividing both sides by"
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "l1",
+         "tex": "\\tilde{C}_{j}>\\tilde{C}_{i}",
+         "why": "what “flipped” means: $j$ now ranks above $i$",
+         "basis": "paper",
+         "_status": "found"
+        },
+        {
+         "id": "l2",
+         "tex": "C_{j}\\,\\phi(S_{j})>C_{i}\\,\\phi(S_{i})",
+         "why": "put in $\\tilde{C}=C\\cdot\\phi(S)$",
+         "basis": "paper",
+         "_status": "found"
+        },
+        {
+         "id": "l3",
+         "tex": "\\frac{\\phi(S_{j})}{\\phi(S_{i})}>\\frac{C_{i}}{C_{j}}",
+         "why": "divide both sides by $C_{j}\\,\\phi(S_{i})$",
+         "basis": "paper",
+         "_status": "found"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Flipped means that the new score of j is now above the new score of i.",
+        "show": [
+         "l1"
+        ],
+        "focus": [
+         "l1"
+        ]
+       },
+       {
+        "say": "Put in the definition of the score on both sides.",
+        "show": [
+         "l2"
+        ],
+        "focus": [
+         "l2"
+        ]
+       },
+       {
+        "say": "Divide by the confidence of j times the penalty of i. The order flips exactly when the ratio of penalties is larger than the ratio of confidences. That's Proposition 4.",
+        "show": [
+         "l3"
+        ],
+        "focus": [
+         "l3"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.4, Eq. 17, page 20"
+      }
+     },
+     {
+      "kind": "derivation",
+      "heading": "The condition the proof leaves unsaid",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Dividing both sides by"
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "m1",
+         "tex": "C_{j}\\,\\phi(S_{i})>0:\\;\\;\\text{dividing keeps the direction of }>",
+         "why": "needed for the last line, but not stated",
+         "basis": "added",
+         "check": {
+          "vars": {
+           "ci": [
+            0.01,
+            1
+           ],
+           "cj": [
+            0.01,
+            1
+           ],
+           "fi": [
+            0.01,
+            1
+           ],
+           "fj": [
+            0.01,
+            1
+           ]
+          },
+          "iff": [
+           "cj*fj > ci*fi",
+           "fj/fi > ci/cj"
+          ]
+         },
+         "_status": "checked",
+         "_how": "held at 400 random points"
+        },
+        {
+         "id": "m2",
+         "tex": "\\phi(S_{i})=0:\\;\\;\\tilde{C}_{i}=0<\\tilde{C}_{j}\\;\\text{ if }\\;C_{j}\\,\\phi(S_{j})>0",
+         "why": "the zero case has to be handled by itself",
+         "basis": "added",
+         "check": {
+          "vars": {
+           "ci": [
+            0,
+            1
+           ],
+           "cj": [
+            0.01,
+            1
+           ],
+           "fj": [
+            0.01,
+            1
+           ]
+          },
+          "always": "ci*0 < cj*fj"
+         },
+         "_status": "checked",
+         "_how": "held at 400 random points"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "One thing the paper doesn't say. You may only divide like this if that product is positive. When it is, the two lines are equivalent.",
+        "show": [
+         "m1"
+        ],
+        "focus": [
+         "m1"
+        ]
+       },
+       {
+        "say": "If the penalty of i is exactly zero, there's nothing to divide by. Then i drops to zero, and any answer with a positive score passes it.",
+        "show": [
+         "m2"
+        ],
+        "focus": [
+         "m2"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "added",
+       "text": "Appendix A.4, page 20. + marks steps that aren't in the paper"
+      }
+     },
+     {
+      "kind": "equation",
+      "heading": "Why the zero case matters here",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Mean image-removal confidence retention All model-dataset settings L ranges from 0.91 to 1"
+       }
+      ],
+      "data": {
+       "tex": "c_{\\text{max}}=c\\cdot(1-\\hl{m}{\\max(V,L,A)})",
+       "labels": [
+        {
+         "id": "m",
+         "text": "L is capped at 1, and averages 0.91 to 1",
+         "tone": "mint"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "It isn't a corner case. In one of the scores the paper tests, the penalty is one minus the largest of V, L and A.",
+        "show": [
+         "eq"
+        ]
+       },
+       {
+        "say": "L averages between 0.91 and 1. Whenever it reaches its cap of one, this score is zero, however confident the model was. That remark is mine. The paper makes a milder point, that saturated scores can distort the ranking.",
+        "show": [
+         "m"
+        ],
+        "focus": [
+         "m"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Section 3, Eq. 9, page 6; Section 4, page 8"
+      }
+     },
+     {
+      "kind": "bars",
+      "heading": "A flip, with made-up numbers",
+      "origin": "illustration",
+      "sources": [],
+      "data": {
+       "rows": [
+        {
+         "id": "i",
+         "label": "answer i",
+         "value": 0.9,
+         "tone": "sky"
+        },
+        {
+         "id": "j",
+         "label": "answer j",
+         "value": 0.6,
+         "tone": "coral"
+        }
+       ],
+       "max": 1,
+       "decimals": 2,
+       "axis": "score"
+      },
+      "steps": [
+       {
+        "say": "Say i has confidence 0.90 and j has 0.60. The ratio is 1.5."
+       },
+       {
+        "say": "Give i a penalty of 0.5 and j a penalty of 0.8. That ratio is 1.6, which is more than 1.5. So i falls to 0.45, j to 0.48, and the order flips.",
+        "focus": [
+         "i",
+         "j"
+        ],
+        "set": [
+         {
+          "id": "i",
+          "value": 0.45
+         },
+         {
+          "id": "j",
+          "value": 0.48
+         }
+        ]
+       }
+      ],
+      "_source": {
+       "status": "illustration",
+       "text": "Illustration, not the paper's data"
+      }
+     },
+     {
+      "kind": "statement",
+      "heading": "",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "source penalties can hurt abstention whenever penalty variation is not aligned with correctness and is large enough to overcome scalar-confidence margins."
+       }
+      ],
+      "data": {
+       "text": "A flip only hurts if the penalty is *wrong about which answer is correct*",
+       "sub": "The algebra says when flips happen. The experiments say that here they often hurt."
+      },
+      "steps": [
+       {
+        "say": "A flip isn't bad in itself. It hurts when the penalty has little to do with which answer is right. The algebra tells you when flips happen, and the experiments show that here they often hurt."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.4, page 20"
+      }
+     }
+    ],
+    "_where": [
+     "Appendix A.4, Eq. 17, page 20",
+     "Section 4, page 8",
+     "Section 3, Eq. 9, page 6"
+    ],
+    "_unverified": 0,
+    "_added": 2,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "deep",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [
+    {
+     "shot": 4,
+     "kind": "added",
+     "tex": "C_{j}\\,\\phi(S_{i})>0:\\;\\;\\text{dividing keeps the direction of }>",
+     "text": "This step isn't in the paper. The AI added it, and it held at 400 random points. That can catch a mistake, but it isn't a proof."
+    },
+    {
+     "shot": 4,
+     "kind": "added",
+     "tex": "\\phi(S_{i})=0:\\;\\;\\tilde{C}_{i}=0<\\tilde{C}_{j}\\;\\text{ if }\\;C_{j}\\,\\phi(S_{j})>0",
+     "text": "This step isn't in the paper. The AI added it, and it held at 400 random points. That can catch a mistake, but it isn't a proof."
+    }
+   ],
+   "where": [
+    {
+     "label": "Appendix A.4, page 19",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=19",
+     "quote": "Many source-aware confidence rules have the multiplicative form",
+     "shot": 1
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "Consider two examples i and j with scalar confidences",
+     "shot": 2
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "The source-aware ranking reverses the scalar-confidence ranking when",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "Dividing both sides by",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.4, Eq. 17, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "Dividing both sides by",
+     "shot": 4
+    },
+    {
+     "label": "Section 4, page 8",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=8",
+     "quote": "Mean image-removal confidence retention All model-dataset settings L ranges from 0.91 to 1",
+     "shot": 5
+    },
+    {
+     "label": "Section 3, Eq. 9, page 6",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=6",
+     "quote": "",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.4, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "source penalties can hurt abstention whenever penalty variation is not aligned with correctness and is large enough to overcome scalar-confidence margins.",
+     "shot": 7
+    }
+   ],
+   "goal": "Proposition 4 and its proof, with the condition the paper leaves unsaid",
+   "level": "deep",
+   "maths": [
+    {
+     "kind": "symbols",
+     "title": "The pieces",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"inline\"><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mo>,</mo><mtext> </mtext><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub></mrow></math>",
+       "text": "the confidences of two answers"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo><mo>∈</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow></math>",
+       "text": "the penalty, worked out from <math display=\"inline\"><mrow><mi>S</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mi>V</mi><mo>,</mo><mi>L</mi><mo>,</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow></math>"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mo>=</mo><mi>C</mi><mo>·</mo><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "the new score"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.4, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    },
+    {
+     "kind": "derivation",
+     "title": "The proof, line by line",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><msub><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>j</mi></mrow></msub><mo>&gt;</mo><msub><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>i</mi></mrow></msub></mrow></math>",
+       "text": "what “flipped” means: <math display=\"inline\"><mrow><mi>j</mi></mrow></math> now ranks above <math display=\"inline\"><mrow><mi>i</mi></mrow></math>",
+       "status": "found",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub><mspace width=\"0.167em\"></mspace><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>j</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>&gt;</mo><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub><mspace width=\"0.167em\"></mspace><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "put in <math display=\"inline\"><mrow><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mo>=</mo><mi>C</mi><mo>·</mo><mi>ϕ</mi><mo stretchy=\"false\">(</mo><mi>S</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "status": "found",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mfrac><mrow><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>j</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow><mrow><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow></mfrac><mo>&gt;</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub></mrow></mfrac></mrow></math>",
+       "text": "divide both sides by <math display=\"inline\"><mrow><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub><mspace width=\"0.167em\"></mspace><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>",
+       "status": "found",
+       "how": ""
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.4, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      },
+      {
+       "label": "Appendix A.4, Eq. 17, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    },
+    {
+     "kind": "derivation",
+     "title": "The condition the proof leaves unsaid",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub><mspace width=\"0.167em\"></mspace><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn><mi>:</mi><mspace width=\"0.278em\"></mspace><mspace width=\"0.278em\"></mspace><mtext>dividing keeps the direction of </mtext><mo>&gt;</mo></mrow></math>",
+       "text": "needed for the last line, but not stated",
+       "status": "checked",
+       "how": "held at 400 random points"
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>i</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>=</mo><mn>0</mn><mi>:</mi><mspace width=\"0.278em\"></mspace><mspace width=\"0.278em\"></mspace><msub><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>i</mi></mrow></msub><mo>=</mo><mn>0</mn><mo>&lt;</mo><msub><mover><mrow><mi>C</mi></mrow><mo stretchy=\"false\">~</mo></mover><mrow><mi>j</mi></mrow></msub><mspace width=\"0.278em\"></mspace><mtext> if </mtext><mspace width=\"0.278em\"></mspace><msub><mi>C</mi><mrow><mi>j</mi></mrow></msub><mspace width=\"0.167em\"></mspace><mi>ϕ</mi><mo stretchy=\"false\">(</mo><msub><mi>S</mi><mrow><mi>j</mi></mrow></msub><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mn>0</mn></mrow></math>",
+       "text": "the zero case has to be handled by itself",
+       "status": "checked",
+       "how": "held at 400 random points"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.4, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Why the zero case matters here",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><msub><mi>c</mi><mrow><mtext>max</mtext></mrow></msub><mo>=</mo><mi>c</mi><mo>·</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mrow><mo>max</mo><mo stretchy=\"false\">(</mo><mi>V</mi><mo>,</mo><mi>L</mi><mo>,</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": ""
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><mo>max</mo><mo stretchy=\"false\">(</mo><mi>V</mi><mo>,</mo><mi>L</mi><mo>,</mo><mi>A</mi><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": "L is capped at 1, and averages 0.91 to 1"
+      }
+     ],
+     "links": [
+      {
+       "label": "Section 4, page 8",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=8"
+      },
+      {
+       "label": "Section 3, Eq. 9, page 6",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": {
+    "title": "Why breaking answers costs more",
+    "takeaway": "When a model is right more than half the time, *not breaking* right answers matters more than *fixing* wrong ones.",
+    "shots": [
+     {
+      "kind": "statement",
+      "heading": "",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "A generic intervention can repair some failures and still reduce accuracy if it breaks many originally correct examples."
+       }
+      ],
+      "data": {
+       "text": "A correction *fixes* some wrong answers and *breaks* some right ones. Does accuracy rise?"
+      },
+      "steps": [
+       {
+        "say": "Any automatic correction does two things. It fixes some wrong answers, and it breaks some right ones. When does accuracy go up overall?"
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.5, page 21"
+      }
+     },
+     {
+      "kind": "symbols",
+      "heading": "The pieces",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Let a be the baseline accuracy before intervention."
+       },
+       {
+        "quote": "be the fraction of originally correct examples made incorrect."
+       }
+      ],
+      "data": {
+       "items": [
+        {
+         "id": "a",
+         "tex": "a",
+         "text": "accuracy before the correction",
+         "tone": "sky"
+        },
+        {
+         "id": "f",
+         "tex": "\\text{Fix}_{\\pi}",
+         "text": "share of the *wrong* answers that get fixed",
+         "tone": "mint"
+        },
+        {
+         "id": "b",
+         "tex": "\\text{Break}_{\\pi}",
+         "text": "share of the *right* answers that get broken",
+         "tone": "coral"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Let a be the accuracy before. Fix is the share of wrong answers that become right.",
+        "show": [
+         "a",
+         "f"
+        ],
+        "focus": [
+         "a",
+         "f"
+        ],
+        "speak": "Let ay be the accuracy before. Fix is the share of wrong answers that become right."
+       },
+       {
+        "say": "Break is the share of right answers that become wrong. Notice that the two shares are taken from different groups. That will matter.",
+        "show": [
+         "b"
+        ],
+        "focus": [
+         "b"
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.5, page 20"
+      }
+     },
+     {
+      "kind": "derivation",
+      "heading": "Accuracy after the correction",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Among the originally correct fraction a, the intervention preserves a fraction"
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "l1",
+         "tex": "\\text{Acc}_{\\pi}=a(1-\\hl{b}{\\text{Break}_{\\pi}})+(1-a)\\hl{f}{\\text{Fix}_{\\pi}}",
+         "why": "right answers kept, plus wrong answers fixed",
+         "basis": "paper",
+         "_status": "found"
+        },
+        {
+         "id": "l2",
+         "tex": "=a-a\\,\\hl{b}{\\text{Break}_{\\pi}}+(1-a)\\hl{f}{\\text{Fix}_{\\pi}}",
+         "why": "multiply out the first bracket",
+         "basis": "added",
+         "check": {
+          "vars": {
+           "a": [
+            0,
+            1
+           ],
+           "B": [
+            0,
+            1
+           ],
+           "F": [
+            0,
+            1
+           ]
+          },
+          "equal": [
+           "a*(1-B)+(1-a)*F",
+           "a-a*B+(1-a)*F"
+          ]
+         },
+         "_status": "checked",
+         "_how": "held at 400 random points"
+        },
+        {
+         "id": "l3",
+         "tex": "=a+(1-a)\\hl{f}{\\text{Fix}_{\\pi}}-a\\,\\hl{b}{\\text{Break}_{\\pi}}",
+         "why": "reorder: start, plus a gain, minus a loss",
+         "basis": "paper",
+         "_status": "found"
+        }
+       ],
+       "tones": {
+        "b": "coral",
+        "f": "mint"
+       }
+      },
+      "steps": [
+       {
+        "say": "After the correction, the right answers are the ones that were right and survived, plus the ones that were wrong and got fixed.",
+        "show": [
+         "l1"
+        ],
+        "focus": [
+         "l1"
+        ]
+       },
+       {
+        "say": "Multiply out the bracket. The paper skips this line.",
+        "show": [
+         "l2"
+        ],
+        "focus": [
+         "l2"
+        ]
+       },
+       {
+        "say": "And reorder. Accuracy is where you started, plus one minus a times Fix, minus a times Break. That's Proposition 5.",
+        "show": [
+         "l3"
+        ],
+        "focus": [
+         "l3"
+        ],
+        "speak": "And reorder. Accuracy is where you started, plus one minus ay times Fix, minus ay times Break. That's Proposition 5."
+       }
+      ],
+      "_source": {
+       "status": "added",
+       "text": "Appendix A.5, Eq. 20 and Eq. 18, page 20. + marks steps that aren't in the paper"
+      }
+     },
+     {
+      "kind": "matrix",
+      "heading": "Try it on the paper's own table",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "Qwen3-VL VSR 340 87.4% 76.2% 87.6% 18.6% 20.9% 15.5% 2.7%"
+       }
+      ],
+      "data": {
+       "rows": [
+        "same prompt for all",
+        "matched fix"
+       ],
+       "cols": [
+        "Fix",
+        "Break",
+        "formula gives",
+        "table says"
+       ],
+       "values": [
+        [
+         18.6,
+         15.5,
+         76.2,
+         76.2
+        ],
+        [
+         20.9,
+         2.7,
+         87.7,
+         87.6
+        ]
+       ],
+       "decimals": 1,
+       "suffix": "%",
+       "shade": "none"
+      },
+      "steps": [
+       {
+        "say": "Let's test it with Qwen on the VSR dataset, where the starting accuracy is 87.4 percent. Here are the measured Fix and Break rates.",
+        "show": [
+         "r1",
+         "r2",
+         "c1",
+         "c2",
+         "r1c1",
+         "r1c2",
+         "r2c1",
+         "r2c2"
+        ],
+        "focus": [
+         "c1",
+         "c2"
+        ]
+       },
+       {
+        "say": "For the same prompt on every question, the formula gives 76.2 percent. The table says 76.2.",
+        "show": [
+         "c3",
+         "c4",
+         "r1c3",
+         "r1c4"
+        ],
+        "focus": [
+         "r1c3",
+         "r1c4"
+        ],
+        "derived": [
+         {
+          "value": 76.2,
+          "how": "87.4 + (100-87.4)*18.6/100 - 87.4*15.5/100"
+         }
+        ]
+       },
+       {
+        "say": "For the matched fix, it gives 87.7 against 87.6 in the table. The rates are rounded, so that small gap is expected.",
+        "show": [
+         "r2c3",
+         "r2c4"
+        ],
+        "focus": [
+         "r2c3",
+         "r2c4"
+        ],
+        "derived": [
+         {
+          "value": 87.7,
+          "how": "87.4 + (100-87.4)*20.9/100 - 87.4*2.7/100"
+         }
+        ]
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix E.7, Table 35, page 43"
+      }
+     },
+     {
+      "kind": "derivation",
+      "heading": "Which rate matters more?",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "The contribution of fix rate is weighted by 1 − a, while the contribution of break rate is weighted by a."
+       },
+       {
+        "quote": "Qwen3-VL VSR 340 87.4% 76.2% 87.6% 18.6% 20.9% 15.5% 2.7%"
+       }
+      ],
+      "data": {
+       "lines": [
+        {
+         "id": "k1",
+         "tex": "\\frac{\\partial\\,\\text{Acc}_{\\pi}}{\\partial\\,\\text{Fix}_{\\pi}}=1-a,\\qquad\\frac{\\partial\\,\\text{Acc}_{\\pi}}{\\partial\\,\\text{Break}_{\\pi}}=-a",
+         "why": "read the weights off Proposition 5",
+         "basis": "added",
+         "check": {
+          "vars": {
+           "a": [
+            0,
+            1
+           ],
+           "F": [
+            0,
+            0.9
+           ],
+           "B": [
+            0,
+            1
+           ]
+          },
+          "equal": [
+           "((a+(1-a)*(F+0.1)-a*B)-(a+(1-a)*F-a*B))/0.1",
+           "1-a"
+          ]
+         },
+         "_status": "checked",
+         "_how": "held at 400 random points"
+        },
+        {
+         "id": "k2",
+         "tex": "a>1-a\\iff a>\\frac{1}{2}",
+         "why": "add $a$ to both sides, then halve",
+         "basis": "added",
+         "check": {
+          "vars": {
+           "a": [
+            0,
+            1
+           ]
+          },
+          "iff": [
+           "a > 1-a",
+           "a > 0.5"
+          ]
+         },
+         "_status": "checked",
+         "_how": "held at 400 random points"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Now differentiate. One more unit of Fix is worth one minus a. One more unit of Break costs a.",
+        "show": [
+         "k1"
+        ],
+        "focus": [
+         "k1"
+        ],
+        "speak": "Now differentiate. One more unit of Fix is worth one minus ay. One more unit of Break costs ay."
+       },
+       {
+        "say": "So once accuracy is above one half, breaking costs more than fixing earns. That's Corollary 2.",
+        "show": [
+         "k2"
+        ],
+        "focus": [
+         "k2"
+        ]
+       },
+       {
+        "say": "At 87.4 percent, a point of Break costs about 6.9 times what a point of Fix gains. The reason is simple: there are that many more right answers to break.",
+        "derived": [
+         {
+          "value": 6.9,
+          "how": "87.4/(100-87.4)"
+         }
+        ]
+       }
+      ],
+      "_source": {
+       "status": "added",
+       "text": "Appendix A.5, page 21; Appendix E.7, Table 35, page 43. + marks steps that aren't in the paper"
+      }
+     },
+     {
+      "kind": "equation",
+      "heading": "Comparing two corrections",
+      "origin": "paper",
+      "sources": [
+       {
+        "quote": "has higher post-intervention accuracy than"
+       }
+      ],
+      "data": {
+       "tex": "(1-a)(\\hl{f}{\\text{Fix}_{\\pi_{1}}-\\text{Fix}_{\\pi_{2}}})>a(\\hl{b}{\\text{Break}_{\\pi_{1}}-\\text{Break}_{\\pi_{2}}})",
+       "labels": [
+        {
+         "id": "f",
+         "text": "how much more it fixes",
+         "tone": "mint"
+        },
+        {
+         "id": "b",
+         "text": "how much more it breaks",
+         "tone": "coral"
+        }
+       ]
+      },
+      "steps": [
+       {
+        "say": "Subtract the formula for two corrections, and a on its own cancels. Correction one wins when its extra fixing, weighted by one minus a, beats its extra breaking, weighted by a.",
+        "show": [
+         "eq",
+         "f",
+         "b"
+        ],
+        "speak": "Subtract the formula for two corrections, and ay on its own cancels. Correction one wins when its extra fixing, weighted by one minus ay, beats its extra breaking, weighted by ay."
+       },
+       {
+        "say": "So report both rates, not accuracy alone. This is plain counting, so it holds for any correction on any dataset."
+       }
+      ],
+      "_source": {
+       "status": "found",
+       "text": "Appendix A.5, Eq. 19, page 20"
+      }
+     }
+    ],
+    "_where": [
+     "Appendix A.5, Eq. 20 and Eq. 18 and Eq. 19, page 20",
+     "Appendix E.7, Table 35, page 43"
+    ],
+    "_unverified": 0,
+    "_added": 3,
+    "_paper": {
+     "title": "HalluPrism: When Multimodal Uncertainty Should Diagnose, Not Decide",
+     "byline": "Aman Prakash, Sourish Dasgupta, Tanmoy Chakraborty  ·  arXiv 2608.29193v1  ·  2026",
+     "tag": "arXiv 2608.29193v1"
+    },
+    "_level": "deep",
+    "_made_by": "Sample written by Claude, not by Gemini. Drawn by Paperlamp."
+   },
+   "notes": [
+    {
+     "shot": 3,
+     "kind": "added",
+     "tex": "=a-a\\,{\\text{Break}_{\\pi}}+(1-a){\\text{Fix}_{\\pi}}",
+     "text": "This step isn't in the paper. The AI added it, and it held at 400 random points. That can catch a mistake, but it isn't a proof."
+    },
+    {
+     "shot": 5,
+     "kind": "added",
+     "tex": "\\frac{\\partial\\,\\text{Acc}_{\\pi}}{\\partial\\,\\text{Fix}_{\\pi}}=1-a,\\qquad\\frac{\\partial\\,\\text{Acc}_{\\pi}}{\\partial\\,\\text{Break}_{\\pi}}=-a",
+     "text": "This step isn't in the paper. The AI added it, and it held at 400 random points. That can catch a mistake, but it isn't a proof."
+    },
+    {
+     "shot": 5,
+     "kind": "added",
+     "tex": "a>1-a\\iff a>\\frac{1}{2}",
+     "text": "This step isn't in the paper. The AI added it, and it held at 400 random points. That can catch a mistake, but it isn't a proof."
+    }
+   ],
+   "where": [
+    {
+     "label": "Appendix A.5, page 21",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=21",
+     "quote": "A generic intervention can repair some failures and still reduce accuracy if it breaks many originally correct examples.",
+     "shot": 1
+    },
+    {
+     "label": "Appendix A.5, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "Let a be the baseline accuracy before intervention.",
+     "shot": 2
+    },
+    {
+     "label": "Appendix A.5, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "be the fraction of originally correct examples made incorrect.",
+     "shot": 2
+    },
+    {
+     "label": "Appendix A.5, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "Among the originally correct fraction a, the intervention preserves a fraction",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.5, Eq. 20, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 3
+    },
+    {
+     "label": "Appendix A.5, Eq. 18, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 3
+    },
+    {
+     "label": "Appendix E.7, Table 35, page 43",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=43",
+     "quote": "Qwen3-VL VSR 340 87.4% 76.2% 87.6% 18.6% 20.9% 15.5% 2.7%",
+     "shot": 4
+    },
+    {
+     "label": "Appendix A.5, page 21",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=21",
+     "quote": "The contribution of fix rate is weighted by 1 − a, while the contribution of break rate is weighted by a.",
+     "shot": 5
+    },
+    {
+     "label": "Appendix E.7, Table 35, page 43",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=43",
+     "quote": "Qwen3-VL VSR 340 87.4% 76.2% 87.6% 18.6% 20.9% 15.5% 2.7%",
+     "shot": 5
+    },
+    {
+     "label": "Appendix A.5, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "has higher post-intervention accuracy than",
+     "shot": 6
+    },
+    {
+     "label": "Appendix A.5, Eq. 19, page 20",
+     "link": "https://arxiv.org/pdf/2608.29193v1#page=20",
+     "quote": "",
+     "shot": 6
+    }
+   ],
+   "goal": "Proposition 5 and Corollary 2, derived and then tested on the paper's own table",
+   "level": "deep",
+   "maths": [
+    {
+     "kind": "symbols",
+     "title": "The pieces",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"inline\"><mrow><mi>a</mi></mrow></math>",
+       "text": "accuracy before the correction"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><msub><mtext>Fix</mtext><mrow><mi>π</mi></mrow></msub></mrow></math>",
+       "text": "share of the <b>wrong</b> answers that get fixed"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><msub><mtext>Break</mtext><mrow><mi>π</mi></mrow></msub></mrow></math>",
+       "text": "share of the <b>right</b> answers that get broken"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.5, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    },
+    {
+     "kind": "derivation",
+     "title": "Accuracy after the correction",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><msub><mtext>Acc</mtext><mrow><mi>π</mi></mrow></msub><mo>=</mo><mi>a</mi><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mrow><msub><mtext>Break</mtext><mrow><mi>π</mi></mrow></msub></mrow><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mrow><msub><mtext>Fix</mtext><mrow><mi>π</mi></mrow></msub></mrow></mrow></math>",
+       "text": "right answers kept, plus wrong answers fixed",
+       "status": "found",
+       "how": ""
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mo>=</mo><mi>a</mi><mo>−</mo><mi>a</mi><mspace width=\"0.167em\"></mspace><mrow><msub><mtext>Break</mtext><mrow><mi>π</mi></mrow></msub></mrow><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mrow><msub><mtext>Fix</mtext><mrow><mi>π</mi></mrow></msub></mrow></mrow></math>",
+       "text": "multiply out the first bracket",
+       "status": "checked",
+       "how": "held at 400 random points"
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mo>=</mo><mi>a</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mrow><msub><mtext>Fix</mtext><mrow><mi>π</mi></mrow></msub></mrow><mo>−</mo><mi>a</mi><mspace width=\"0.167em\"></mspace><mrow><msub><mtext>Break</mtext><mrow><mi>π</mi></mrow></msub></mrow></mrow></math>",
+       "text": "reorder: start, plus a gain, minus a loss",
+       "status": "found",
+       "how": ""
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.5, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      },
+      {
+       "label": "Appendix A.5, Eq. 20, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      },
+      {
+       "label": "Appendix A.5, Eq. 18, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    },
+    {
+     "kind": "derivation",
+     "title": "Which rate matters more?",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mfrac><mrow><mo>∂</mo><mspace width=\"0.167em\"></mspace><msub><mtext>Acc</mtext><mrow><mi>π</mi></mrow></msub></mrow><mrow><mo>∂</mo><mspace width=\"0.167em\"></mspace><msub><mtext>Fix</mtext><mrow><mi>π</mi></mrow></msub></mrow></mfrac><mo>=</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>,</mo><mspace width=\"2em\"></mspace><mfrac><mrow><mo>∂</mo><mspace width=\"0.167em\"></mspace><msub><mtext>Acc</mtext><mrow><mi>π</mi></mrow></msub></mrow><mrow><mo>∂</mo><mspace width=\"0.167em\"></mspace><msub><mtext>Break</mtext><mrow><mi>π</mi></mrow></msub></mrow></mfrac><mo>=</mo><mo>−</mo><mi>a</mi></mrow></math>",
+       "text": "read the weights off Proposition 5",
+       "status": "checked",
+       "how": "held at 400 random points"
+      },
+      {
+       "math": "<math display=\"block\"><mrow><mi>a</mi><mo>&gt;</mo><mn>1</mn><mo>−</mo><mi>a</mi><mi>⟺</mi><mi>a</mi><mo>&gt;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>",
+       "text": "add <math display=\"inline\"><mrow><mi>a</mi></mrow></math> to both sides, then halve",
+       "status": "checked",
+       "how": "held at 400 random points"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.5, page 21",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=21"
+      },
+      {
+       "label": "Appendix E.7, Table 35, page 43",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=43"
+      }
+     ]
+    },
+    {
+     "kind": "equation",
+     "title": "Comparing two corrections",
+     "origin": "paper",
+     "rows": [
+      {
+       "math": "<math display=\"block\"><mrow><mo stretchy=\"false\">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">(</mo><mrow><msub><mtext>Fix</mtext><mrow><msub><mi>π</mi><mrow><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><msub><mtext>Fix</mtext><mrow><msub><mi>π</mi><mrow><mn>2</mn></mrow></msub></mrow></msub></mrow><mo stretchy=\"false\">)</mo><mo>&gt;</mo><mi>a</mi><mo stretchy=\"false\">(</mo><mrow><msub><mtext>Break</mtext><mrow><msub><mi>π</mi><mrow><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><msub><mtext>Break</mtext><mrow><msub><mi>π</mi><mrow><mn>2</mn></mrow></msub></mrow></msub></mrow><mo stretchy=\"false\">)</mo></mrow></math>",
+       "text": ""
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><msub><mtext>Fix</mtext><mrow><msub><mi>π</mi><mrow><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><msub><mtext>Fix</mtext><mrow><msub><mi>π</mi><mrow><mn>2</mn></mrow></msub></mrow></msub></mrow></math>",
+       "text": "how much more it fixes"
+      },
+      {
+       "math": "<math display=\"inline\"><mrow><msub><mtext>Break</mtext><mrow><msub><mi>π</mi><mrow><mn>1</mn></mrow></msub></mrow></msub><mo>−</mo><msub><mtext>Break</mtext><mrow><msub><mi>π</mi><mrow><mn>2</mn></mrow></msub></mrow></msub></mrow></math>",
+       "text": "how much more it breaks"
+      }
+     ],
+     "links": [
+      {
+       "label": "Appendix A.5, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      },
+      {
+       "label": "Appendix A.5, Eq. 19, page 20",
+       "link": "https://arxiv.org/pdf/2608.29193v1#page=20"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

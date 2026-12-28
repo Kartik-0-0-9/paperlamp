@@ -1,0 +1,6 @@
+.venv/
+library/
+settings.json
+*.key
+.env
+__pycache__/
